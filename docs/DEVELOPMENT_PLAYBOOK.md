@@ -24,6 +24,27 @@ The exact framework version and libraries must match maintained repository manif
 keep an embedded local database, a domain/calculation layer independent of UI, and provider
 adapters isolated behind interfaces. Prefer local-first workflows and explicit import/export.
 
+## Portable project files and collaboration
+
+The MVP should support a versioned JSON project file for import and export, independent of any
+local database. Users choose where to store or share it, including a Git repository or shared
+folder; no hosted service is required. This is planned, not implemented.
+
+- Include project metadata, estimate items, quantities, units, costs, assumptions, exclusions,
+  source references, and permitted revision snapshots so an export can be reopened offline.
+- Use stable IDs and deterministic, readable serialization to minimize unrelated Git diffs;
+  preserve meaningful item ordering and monetary precision.
+- Define a schema version and migration rules. Reject unsupported future versions and malformed
+  files with a clear error without overwriting existing project data.
+- Compare the file's current content with the version opened before saving; warn on external
+  changes and offer a separate copy rather than silently overwriting. Use safe replacement where
+  the filesystem supports it. Such checks alone cannot eliminate simultaneous-write races on
+  every shared filesystem, so users must coordinate edits and resolve Git or file conflicts.
+- Exclude credentials and private account settings. Include licensed data or attachments only
+  when the relevant terms permit sharing; make missing or restricted dependencies explicit.
+- Test export/import round trips, revisions, decimal precision, deterministic output, unsupported
+  versions, malformed files, and externally modified files before delivering the feature.
+
 ## Domain terminology
 
 | Term | Meaning |

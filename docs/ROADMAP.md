@@ -28,6 +28,12 @@ means explicitly intended but not part of MVP; **Deferred** means not committed.
 - Capture client-specified scope assumptions and separately capture exclusions.
 - Support project revisions with immutable snapshots and a visible revision reason.
 - Export a human-readable project summary and the underlying estimate detail.
+- Save, open, import, and export a portable, versioned JSON project file for sharing through
+  a Git repository or file share chosen by the user. Local storage may still use an embedded
+  database; the JSON file must carry the information needed to restore the project and its
+  permitted revision history.
+- Detect changes made to a shared file since it was opened and warn before overwriting. Support
+  saving a separate copy; do not imply that a shared file provides real-time collaboration.
 
 **Acceptance criteria**
 
@@ -35,6 +41,12 @@ means explicitly intended but not part of MVP; **Deferred** means not committed.
   cloud service.
 - Two revisions preserve distinct cost totals and source context.
 - A new estimate does not silently inherit an old project's location, tax, markup, or cost source.
+- A JSON project export opens offline on another installation with its estimates, assumptions,
+  source references, and permitted revision history intact. Credentials are never exported.
+- Re-exporting unchanged data produces stable, readable output suitable for Git review.
+- An external file change triggers a conflict warning rather than a silent overwrite. Shared
+  file users must coordinate edits; conflict detection alone cannot guarantee simultaneous-write
+  protection on every filesystem.
 
 ### 2. Cost item data model
 
@@ -176,4 +188,4 @@ contract area; verify the applicable determination and date. Do not invent wage 
 4. Markups, tax, contingency, exclusions, and reconciliation
 5. Readable reports and exports
 6. Optional provider integrations behind confirmed licenses
-7. Takeoff, quotation, collaboration, and cloud features
+7. Takeoff, quotation, real-time collaboration, and cloud features
