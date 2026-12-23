@@ -1,0 +1,101 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionEstimator.Desktop.MainWindow"
+        Title="Construction Estimator" Width="1440" Height="900"
+        MinWidth="800" MinHeight="600" WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Grid.Row="0" Background="#1c1e21" BorderBrush="#303338" BorderThickness="0,0,0,1" Padding="20,14">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Background="#f5c542" CornerRadius="4" Width="32" Height="32">
+            <TextBlock Text="CE" Foreground="#201a05" FontWeight="Bold"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Construction Estimator" FontWeight="SemiBold" FontSize="15" />
+            <TextBlock Text="PRECONSTRUCTION WORKSPACE" Foreground="#a3a8af" FontSize="10" />
+          </StackPanel>
+        </StackPanel>
+        <Border Grid.Column="1" Background="#292c31" CornerRadius="4" Padding="10,5" VerticalAlignment="Center">
+          <TextBlock Text="EARLY PREVIEW" Foreground="#f5c542" FontSize="11" FontWeight="SemiBold" />
+        </Border>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="260,*">
+      <Border Grid.Column="0" Background="#1c1e21" BorderBrush="#303338" BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="Auto,Auto,*" Margin="16,20" RowSpacing="16">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Projects" Classes="section" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Content="+ New" IsEnabled="False" ToolTip.Tip="Project creation is not implemented yet." />
+          </Grid>
+          <TextBlock Grid.Row="1" Text="Your estimates will appear here." Classes="muted" />
+          <Border Grid.Row="2" BorderBrush="#303338" BorderThickness="1" CornerRadius="4"
+                  VerticalAlignment="Top" Padding="14">
+            <StackPanel Spacing="7">
+              <TextBlock Text="No projects yet" FontWeight="SemiBold" />
+              <TextBlock Text="Project creation and saving are coming in a future milestone." Classes="muted" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+
+      <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,22" Spacing="18" MaxWidth="1100" HorizontalAlignment="Stretch">
+          <StackPanel Spacing="5">
+            <TextBlock Text="Estimate workspace" Classes="heading" />
+            <TextBlock Text="Plan, organize and review construction costs in one place." Classes="muted" />
+          </StackPanel>
+          <Border Classes="card">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Start with a project" Classes="section" />
+              <TextBlock Text="This preview is a starting point for the app. Estimating, pricing and project storage are not available yet."
+                         Classes="muted" />
+              <Button Content="Create project" IsEnabled="False" HorizontalAlignment="Left"
+                      ToolTip.Tip="Project creation is not implemented yet." />
+            </StackPanel>
+          </Border>
+          <TabControl>
+            <TabItem Header="Estimate">
+              <Border Classes="card" Margin="0,14,0,0">
+                <StackPanel Spacing="10">
+                  <TextBlock Text="Estimate details" Classes="section" />
+                  <TextBlock Text="Future estimates will bring quantities, labor, materials and equipment together here."
+                             Classes="muted" />
+                  <Border Background="#292c31" CornerRadius="4" Padding="14">
+                    <TextBlock Text="No estimate selected" Classes="muted" />
+                  </Border>
+                </StackPanel>
+              </Border>
+            </TabItem>
+            <TabItem Header="Pricing">
+              <Border Classes="card" Margin="0,14,0,0">
+                <StackPanel Spacing="10">
+                  <TextBlock Text="Cost data" Classes="section" />
+                  <TextBlock Text="Supplier quotes and licensed cost data are planned, but no pricing sources are connected."
+                             Classes="muted" />
+                </StackPanel>
+              </Border>
+            </TabItem>
+            <TabItem Header="Takeoff">
+              <Border Classes="card" Margin="0,14,0,0">
+                <StackPanel Spacing="10">
+                  <TextBlock Text="Plan takeoff" Classes="section" />
+                  <TextBlock Text="Plan viewing and quantity measurement are planned for a later milestone."
+                             Classes="muted" />
+                </StackPanel>
+              </Border>
+            </TabItem>
+          </TabControl>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <Border Grid.Row="2" Background="#1c1e21" BorderBrush="#303338" BorderThickness="0,1,0,0" Padding="20,10">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="Preview only — estimates cannot be created or saved yet." Classes="muted" />
+        <TextBlock Grid.Column="1" Text="No pricing connected" Classes="muted" Margin="12,0,0,0" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

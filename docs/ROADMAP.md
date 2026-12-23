@@ -31,8 +31,8 @@ means explicitly intended but not part of MVP; **Deferred** means not committed.
 
 **Acceptance criteria**
 
-- An estimate can be saved, closed, reopened, and duplicated without a database or cloud
-  service.
+- An estimate can be saved, closed, reopened, and duplicated without an external database or
+  cloud service.
 - Two revisions preserve distinct cost totals and source context.
 - A new estimate does not silently inherit an old project's location, tax, markup, or cost source.
 

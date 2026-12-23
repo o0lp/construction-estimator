@@ -2,9 +2,9 @@
 
 ## Scope and status
 
-The repository is documentation-only until implementation is explicitly started and documented
-by the maintainers. Do not describe a proposed screen, data model, package, or test as existing
-unless it is actually present in the repository.
+The repository contains an early desktop shell, not a working estimating application. Do not
+describe a proposed screen, data model, package, or test as existing unless it is actually present
+in the repository.
 
 The initial product assumption is U.S. building construction. Future work must not assume a
 jurisdiction, building code edition, wage determination, tax rule, labor agreement, or cost
